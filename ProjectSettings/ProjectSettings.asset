@@ -12,8 +12,8 @@ PlayerSettings:
   targetDevice: 2
   useOnDemandResources: 0
   accelerometerFrequency: 60
-  companyName: Mishal
-  productName: Zone Zero
+  companyName: Shahzaib Malik
+  productName: GALAXY FIRE 1
   defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
   m_SplashScreenBackgroundColor: {r: 0.13725491, g: 0.12156863, b: 0.1254902, a: 1}
@@ -164,7 +164,7 @@ PlayerSettings:
   androidSupportedAspectRatio: 1
   androidMaxAspectRatio: 2.1
   applicationIdentifier:
-    Android: com.Mishal.ZoneZero
+    Android: com.shahzaibmalik.galaxyfire1
     Standalone: com.Unity-Technologies.com.unity.template.urp-blank
     iPhone: com.Unity-Technologies.com.unity.template.urp-blank
   buildNumber:
@@ -904,16 +904,16 @@ PlayerSettings:
   apiCompatibilityLevelPerPlatform: {}
   m_RenderingPath: 1
   m_MobileRenderingPath: 1
-  metroPackageName: ZoneZero
+  metroPackageName: GALAXY FIRE 1
   metroPackageVersion: 1.0.0.0
   metroCertificatePath: 
   metroCertificatePassword: 
   metroCertificateSubject: 
   metroCertificateIssuer: 
   metroCertificateNotAfter: 0000000000000000
-  metroApplicationDescription: Zone Zero
+  metroApplicationDescription: GALAXY FIRE 1 — Mobile Battle Royale
   wsaImages: {}
-  metroTileShortName: Zone Zero
+  metroTileShortName: GALAXY FIRE 1
   metroTileShowName: 0
   metroMediumTileShowName: 0
   metroLargeTileShowName: 0
@@ -984,8 +984,8 @@ PlayerSettings:
   cloudProjectId: df771f4e-c93b-4dd9-8273-ea29d885c5f3
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: Zone Zero
-  organizationId: mishalbhasim
+  projectName: GALAXY FIRE 1
+  organizationId: 
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
   hmiLoadingImage: {fileID: 0}
