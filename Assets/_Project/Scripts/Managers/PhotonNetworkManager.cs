@@ -18,6 +18,8 @@ public class PhotonNetworkManager : Singleton<PhotonNetworkManager>,
     protected override void Awake()
     {
         base.Awake();
+        if (GetComponent<GF1VoiceChatController>() == null)
+            gameObject.AddComponent<GF1VoiceChatController>();
         PhotonNetwork.AddCallbackTarget(this);
     }
 
