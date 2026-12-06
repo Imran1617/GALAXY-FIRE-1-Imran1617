@@ -1,91 +1,28 @@
-# Zone Zero Arena
+# GALAXY FIRE 1
 
-A third-person 3D mobile arena shooter built in Unity (C#). Still in active development — this is my first attempt at building a complete game with multiplayer, AI enemies, and an event-driven architecture.
+**A 3D mobile battle-royale project built with Unity and C#.**
 
----
+**Game title:** GALAXY FIRE 1  
+**Developer:** Shahzaib Malik  
+**Status:** In development  
+**Target platform:** Android
 
-## What It Is
+## Project origin and license
 
-Players survive in a 3D arena against AI-driven enemies. The zone shrinks over time and deals damage, forcing players to keep moving. Built for Android with mobile touch controls.
+This repository is an independent fork of [Zone Zero](https://github.com/Mishalbhasim/Zone-Zero), originally created by **Mishal Bhasim T M**. The original MIT license and its copyright notice are retained in the `LICENSE` file. Original upstream attribution and applicable third-party asset notices must remain with redistributed copies.
 
-Platform: Android, WebGL  
-Engine: Unity 2022.3, C#  
-Status: Work in Progress
+This fork is being developed and branded as **GALAXY FIRE 1** by Shahzaib Malik. The original Zone Zero repository is not modified by this work.
 
----
+## Development notes
 
-## What I Built
+This fork starts from the upstream Unity project. Its existing gameplay systems and assets must be audited and tested before being described as complete or production-ready. Multiplayer synchronization, the complete match loop, Android performance, and any voice-chat integration require separate verification.
 
-### Player Health and State System (PlayerStateMachine.cs)
+## Branding
 
-Manages the player's core survival logic — tracks HP, listens to zone damage ticks via an EventBus, handles shooting by delegating to a WeaponBase component, and triggers death by disabling the movement controller and playing a death animation.
+The official GALAXY FIRE 1 logo supplied by the project owner is the required source for the app icon and in-game branding. Do not substitute unrelated or newly invented artwork. The Unity Android icon slots still need the original logo image imported and assigned through the Unity Editor.
 
-```csharp
-void OnEnable() => EventBus.OnZoneDamageTick += TakeDamage;
-void OnDisable() => EventBus.OnZoneDamageTick -= TakeDamage;
-```
+## Upstream project
 
-### EventBus Architecture
-
-Decoupled event system that connects zone damage, player health, UI, and game state without tight dependencies between systems.
-
-### NavMesh AI and BotManager
-
-Enemies spawn and navigate dynamically using Unity's NavMesh. BotManager handles spawning logic and bot lifecycle in the arena.
-
-### Terrain
-
-Custom terrain built and painted inside Unity. Getting it centered and optimized for mobile took a few iterations — performance on mid-range Android was the main challenge.
-
-### Mobile Controls
-
-Virtual joystick and on-screen buttons for touch input. Movement uses Unity Starter Assets (ThirdPersonController), extended with custom shooting and health logic.
-
----
-
-## Still Working On
-
-- Multiplayer sync using Photon
-- Full HUD (health bar, zone timer, kill feed)
-- Performance optimization for mid-range Android devices
-- Complete game loop: match start, win/loss conditions, respawn
-
----
-
-## Project Structure
-
-```
-Assets/
-├── _project/
-│   ├── Scripts/
-│   │   ├── Core/         
-│   │   ├── Bot/          
-│   │   ├── Events/       
-│   │   ├── Managers/     
-│   │   ├── Network/      
-│   │   └── Interfaces/
-│   ├── Scenes/
-│   ├── Prefabs/
-│   └── ScriptableObjects/
-├── Photon/
-├── PlayFabSDK/
-└── StarterAssets/
-```
-
----
-
-## What I Learned
-
-Building an EventBus to decouple systems cleanly was something I hadn't done before — having zone damage talk to player health without direct references made the code much easier to manage. Terrain creation and optimization for mobile was harder than I expected. I also learned how to extend third-party packages like Starter Assets with custom game logic without breaking the original functionality.
-
----
-
-## Developer
-
-Mishal Bhasim T M  
-itch.io: mishal-bhasim-t-m.itch.io  
-GitHub: github.com/Mishalbhasim  
-LinkedIn: linkedin.com/in/mishal-bhasim  
-Email: Mishalbhasim5@gmail.com
-
-Built at Brototype Game Dev Bootcamp, 2024–present
+- Original repository: https://github.com/Mishalbhasim/Zone-Zero
+- Original developer: Mishal Bhasim T M
+- Original license: MIT (see `LICENSE`)
