@@ -5,7 +5,7 @@ using Photon.Realtime;
 public class BootManager : MonoBehaviour
 {
 
-    private const string USERNAME_SCENE = "UsernameScreen";
+    private const string USERNAME_SCENE = "UserNameScreen";
     private const string MAINMENU_SCENE = "MainMenu";
 
     private const string USERNAME_KEY = "PlayerUsername";
