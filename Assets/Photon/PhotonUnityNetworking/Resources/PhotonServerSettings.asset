@@ -16,7 +16,7 @@ MonoBehaviour:
     AppIdRealtime: c0248a53-fcd0-49a3-baa4-17a9a257291b
     AppIdFusion: 
     AppIdChat: 
-    AppIdVoice: 
+    AppIdVoice: 27146c7b-94f6-4a96-97dc-9916370bb07a
     AppVersion: 
     UseNameServer: 1
     FixedRegion: 
