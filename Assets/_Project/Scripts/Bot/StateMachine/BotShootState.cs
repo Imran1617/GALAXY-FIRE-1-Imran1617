@@ -54,7 +54,8 @@ public class BotShootState : IState
         }
     }
 
-    public void Exit() {
+    public void Exit()
+    {
         _sm.BotAnimator?.SetBool(_sm.AimingHash, false);
     }
 
@@ -69,7 +70,12 @@ public class BotShootState : IState
         {
             var playerSM = hit.collider.GetComponentInParent<PlayerStateMachine>();
             if (playerSM != null)
-                playerSM.TakeDamage(_sm.Damage);
+            {
+                // Bot AI runs on the Master Client. RequestDamage is routed by
+                // the victim's PhotonView so the owning client applies damage.
+                int botViewId = _sm.photonView != null ? _sm.photonView.ViewID : 0;
+                playerSM.RequestDamage(_sm.Damage, $"BOT_{botViewId}");
+            }
         }
 
         EventBus.WeaponFired("Bot");
