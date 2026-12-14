@@ -3390,7 +3390,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ZERO
+  m_text: FIRE 1
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a89c4fcb186a6ac4da9956c4e4cd4220, type: 2}
   m_sharedMaterial: {fileID: 33855881801476896, guid: a89c4fcb186a6ac4da9956c4e4cd4220,
@@ -5871,7 +5871,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ZONE
+  m_text: GALAXY
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a89c4fcb186a6ac4da9956c4e4cd4220, type: 2}
   m_sharedMaterial: {fileID: 33855881801476896, guid: a89c4fcb186a6ac4da9956c4e4cd4220,
