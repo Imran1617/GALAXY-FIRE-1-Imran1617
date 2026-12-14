@@ -43,3 +43,12 @@ Base project: existing Zone Zero-derived Unity project. No rebuild or replacemen
 - Repository tree contains the app icon file `Assets/Branding/GF1_AppIcon_256.png` (7,389 bytes), and Android PlayerSettings already reference its GUID. Exact visual match to the owner-approved emblem has not yet been independently verified.
 - No project splash artwork was found in the project branding paths; the approved splash still needs to be imported before Boot can show it.
 - Character FBX files are Git LFS pointers; the main character asset pointer declares an 11,476,612-byte object. This confirms a referenced large asset exists in LFS, but does not confirm a Unity import/build or in-game render.
+
+
+## Boot and splash asset audit
+
+- `Boot.unity` is enabled as the first Android build scene, but its root objects are only `Main Camera`, `GameManager`, and `Directional Light`; there is no Canvas, Image, splash controller, or tap-to-continue UI in the scene.
+- Recursive repository asset inventory found `Assets/Branding/GF1_AppIcon_256.png` but no project splash/banner/lobby artwork under the project branding assets. Other PNG/JPG files are game textures, character textures, icons, and third-party demo assets, not the approved splash.
+- No Boot scene edits were made: importing an unverified or substitute image would violate the approved-artwork requirement. The exact approved splash image must be present as a binary project asset before a safe scene reference can be added.
+- Build settings confirm Boot, UserNameScreen, MainMenu, Lobby, and Arena_01 are enabled; Arena_Test is disabled.
+- Unity editor rendering, Android build, and device launch have not been run from this GitHub-only audit, so visual/runtime verification remains outstanding.
