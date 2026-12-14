@@ -52,3 +52,13 @@ Base project: existing Zone Zero-derived Unity project. No rebuild or replacemen
 - No Boot scene edits were made: importing an unverified or substitute image would violate the approved-artwork requirement. The exact approved splash image must be present as a binary project asset before a safe scene reference can be added.
 - Build settings confirm Boot, UserNameScreen, MainMenu, Lobby, and Arena_01 are enabled; Arena_Test is disabled.
 - Unity editor rendering, Android build, and device launch have not been run from this GitHub-only audit, so visual/runtime verification remains outstanding.
+
+
+## Boot flow and existing multiplayer script review
+
+- Reviewed `BootManager.cs`: its `Start()` immediately calls `SceneManager.LoadScene("UserNameScreen")`. Therefore, even if a splash Canvas were added to the current Boot scene, it would be skipped unless the existing Boot flow is deliberately changed. No runtime change was made during this source-only audit.
+- Reviewed `GameManager.cs`: it initializes the state to `Boot`; the state transition method only records/logs state and does not control splash timing.
+- Reviewed `MainMenuManager.cs`: existing play/create/join-room buttons and region selector are wired to Photon. Its `WaitAndJoin()` coroutine waits until `PhotonNetwork.IsConnectedAndReady` without a timeout or disconnect/error exit. If connection never becomes ready, that coroutine can wait indefinitely. The create/join-by-code coroutines similarly wait for a connected-to-master state without an explicit timeout/error exit.
+- Reviewed `PhotonNetworkManager.cs`: connection and matchmaking callbacks for disconnect, connection success, and room failures are mostly empty or log-only. The code does not currently surface a user-friendly connection failure/retry state in these callbacks.
+- These are source-level risks, not proof of a live failure; no Unity compile, Photon connection test, or Android device test has been run. They are recorded as follow-up hardening items rather than changed blindly.
+- The exact approved splash image is still absent from the project tree, and the current BootManager flow confirms that a scene-level splash also needs an intentional transition design. Preserve the original gameplay/network systems while addressing this.
