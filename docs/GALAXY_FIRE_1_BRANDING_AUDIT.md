@@ -33,3 +33,13 @@ Base project: existing Zone Zero-derived Unity project. No rebuild or replacemen
 - Import the exact approved cinematic splash image and wire it into Boot only after the original image bytes are available in the repository.
 - Review MainMenu and Lobby in Unity against the approved lobby reference; preserve existing characters and scene structure.
 - Build and run on Android before declaring branding complete.
+
+
+## Main Menu rebrand pass
+
+- Updated the existing MainMenu title text from `ZONE / ZERO` to `GALAXY / FIRE 1` in the existing scene YAML.
+- Kept the existing MainMenu hierarchy, UI objects, Photon room buttons, panels, and scripts intact.
+- `Lobby.unity` remains the existing room-waiting UI (`WAITING FOR PLAYERS`, player count, countdown, room code, cancel); it is not the cinematic front lobby reference.
+- Repository tree contains the app icon file `Assets/Branding/GF1_AppIcon_256.png` (7,389 bytes), and Android PlayerSettings already reference its GUID. Exact visual match to the owner-approved emblem has not yet been independently verified.
+- No project splash artwork was found in the project branding paths; the approved splash still needs to be imported before Boot can show it.
+- Character FBX files are Git LFS pointers; the main character asset pointer declares an 11,476,612-byte object. This confirms a referenced large asset exists in LFS, but does not confirm a Unity import/build or in-game render.
