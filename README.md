@@ -19,7 +19,7 @@ This fork starts from the upstream Unity project. Its existing gameplay systems 
 
 ## Branding
 
-The official GALAXY FIRE 1 logo supplied by the project owner is the required source for the app icon and in-game branding. Do not substitute unrelated or newly invented artwork. The Unity Android icon slots still need the original logo image imported and assigned through the Unity Editor.
+The project settings currently assign `Assets/Branding/GF1_AppIcon_256.png` (GUID `a6f7d3c94e2b4a1e9c8d7f6a5b4c3d21`) to the Android launcher icon slots. The owner-approved original emblem must be visually checked against that imported file before it is accepted as final; do not replace it with newly invented artwork. The Boot scene currently contains only a camera, light, and game manager objects; the approved cinematic opening/splash artwork is not yet implemented there. The owner-approved lobby reference must also be preserved as the target for the in-game lobby.
 
 ## Upstream project
 
